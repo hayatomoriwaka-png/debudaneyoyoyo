@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>質問コーナー</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #0f0f0f;
+            color: #ff4d4d;
+            font-family: "Meiryo", sans-serif;
+            margin: 0;
+        }
+        .card {
+            background-color: #1a1a1a;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 { font-size: 24px; margin-bottom: 30px; }
+        .btn-group { display: flex; justify-content: center; gap: 20px; }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .yes-btn { background-color: #ff4d4d; color: white; }
+        .no-btn { background-color: #444; color: white; }
+        button:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="msg">あなたは太っていますか？</h1>
+        <div class="btn-group" id="buttons">
+            <button class="yes-btn" onclick="pressYes()">はい</button>
+            <button class="no-btn" onclick="pressNo()">いいえ</button>
+        </div>
+    </div>
+
+    <script>
+        function pressYes() {
+            document.getElementById('msg').innerText = "ダイエットしろ";
+            document.getElementById('buttons').style.display = "none";
+        }
+
+        function pressNo() {
+            // 「いいえ」を押しても質問がループする（あるいは煽る）
+            document.getElementById('msg').innerText = "本当は太ってますよね？";
+        }
+    </script>
+
+</body>
+</htm
